@@ -1,0 +1,14 @@
+0644 kbdauth/Vendor_15d9_Product_00a3.idc.txt
+0755 kbdauth/kbd_auth.sh
+0755 kbdauth/kbd_leds.sh
+0644 kbdauth/libmidevauth.so
+0755 kbdauth/midevauthd
+0755 kbdauth/service.d-kbdauth.sh
+0755 kbdauth/tokenhelper
+0644 kbdauth/vendor.xiaomi.hardware.aidl.midevauth-V1-ndk_platform.so
+0755 kbdauth/xiaomi_kbd_service.sh
+0755 post-fs-data.d/kbd_idc.sh
+0755 post-fs-data.d/post-fs-data-kbd-idc.sh
+0755 post-fs-data.d/kbd_no_toucheventcheck.sh
+0755 service.d/kbdauth.sh
+0755 service.d/xiaomi_kbd_service.sh

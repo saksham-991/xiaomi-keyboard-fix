@@ -4,6 +4,11 @@ Hardware keyboard fixes for the **Xiaomi Pad 7 (`uke`)** and **Pad 7 Pro (`muyu`
 
 Restores typing at boot, fixes landscape arrow key rotation, enables the Caps Lock LED, adds keyboard backlight shortcuts, and resolves excessive CPU usage caused by Xiaomi's touch telemetry service.
 
+## Who did what
+
+- **JohnnyFFM** (upstream): the MiAuth design — computing the keyboard authentication token locally with the tablet's own TrustZone key via the stock `midevauthd` HAL and the `tokenhelper` binder client — plus the boot scripts in `device/` (HID rebind, `kbd_auth.sh`, `kbd_leds.sh`, the `toucheventcheck` disable) and the upstream releases.
+- **Saksham (saksham-991)**: uke (Pad 7, non-Pro) hardware validation and field fixes, upstream development having been done on the muyu (Pro). Confirmed v2/v3 end-to-end on uke; contributed the landscape arrow-key fix (`keyboard.orientationAware = 0` IDC, shipped upstream in v3.1); reported and helped root-cause both 100%-CPU bugs — the pinned `getevent` spin after node deletion (fixed upstream in v3.1.1) and the `toucheventcheck` telemetry busy-loop (fixed in v3.1.2); specified backlight control for the Focus Keyboard, which has no backlight keys (Ctrl+Alt+3/4, upstream v3.1); and authored the All-in-One Magisk module below (upstream PR [JohnnyFFM/xiaomi-keyboard-fix#2](https://github.com/JohnnyFFM/xiaomi-keyboard-fix/pull/2)). The full validation history is in [issue #1](https://github.com/JohnnyFFM/xiaomi-keyboard-fix/issues/1).
+
 ## Quick Install — Magisk / KernelSU
 
 1. Download **Xiaomi-Pad7-Keyboard-Fix-All-in-One.zip** from the [latest release](https://github.com/saksham-991/xiaomi-keyboard-fix/releases/tag/Magisk-Module).
@@ -11,6 +16,14 @@ Restores typing at boot, fixes landscape arrow key rotation, enables the Caps Lo
 3. Reboot your tablet.
 
 >Magisk Module is **not needed** to install, it is just for convenience, manual steps to write out all the commands are given below which essentially do the exact same thing that this module does.
+
+The module ZIP is **built from tracked sources** in this repo — rebuild it any time with:
+
+```bash
+bash scripts/build-all-in-one.sh   # verifies pinned binary hashes, reassembles the ZIP
+```
+
+Module scaffolding (`customize.sh`, transaction/rollback installer, `module.prop`, boot hooks) lives in `module/`; payload scripts come from `device/` at build time (with the module lifecycle guard injected into the service.d/post-fs-data.d copies); binaries are pinned in `module/binaries/` and hash-verified by the build: `tokenhelper` is byte-identical to JohnnyFFM's v3.1.2 release asset (`9fa97141…`), and `midevauthd` / `libmidevauth.so` / the AIDL `.so` match the known-good sha256 set confirmed in issue #1 (`978fe647…` / `976f544d…` / `ccc1299d…`). Module v2.2 includes the `toucheventcheck` CPU fix and drops the old duplicate `service.d/tokenhelper` copy.
 
 ## Problems Solved
 

@@ -1,0 +1,6 @@
+id=basicfix_pad7
+name=Xiaomi Pad 7 Keyboard Fix - All in One
+version=2.2-toucheventcheck
+versionCode=202
+author=Original fix authors / Pad7Community; local bundle
+description=Keyboard MiAuth, Caps LED, backlight, reconnect, IDC, original BasicFix behavior, and the toucheventcheck 100% CPU fix. Reboot after installation. ARM64 Xiaomi Pad 7.

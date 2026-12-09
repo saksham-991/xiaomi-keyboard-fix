@@ -5,3 +5,6 @@ tokenhelper-arm64
 *.o
 .DS_Store
 dl_cap.sh
+
+# module binaries are pinned build inputs (see scripts/build-all-in-one.sh)
+!module/binaries/tokenhelper

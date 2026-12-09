@@ -1,0 +1,6 @@
+id=basicfix_pad7
+name=BasicFix for Xiaomi Pad 7
+version=1.0
+versionCode=1
+author=Pad7Community
+description=Fixes: Arrow keys orientation + Keyboard reconnect + Disable HW overlays. For Xiaomi Pad 7 pogo keyboard on custom ROMs (crDroid/PixelOS/etc). Compatible with KernelSU and Magisk.
